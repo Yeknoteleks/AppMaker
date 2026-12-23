@@ -1,5 +1,26 @@
 plugins { id 'com.android.application' version '8.7.3' }
-android { signingConfigs { stable { if (System.getenv('SIGNING_STORE')) { storeFile file(System.getenv('SIGNING_STORE')); storePassword System.getenv('SIGNING_PASSWORD'); keyAlias 'caeli'; keyPassword System.getenv('SIGNING_PASSWORD') } } }; buildTypes { debug { if (System.getenv('SIGNING_STORE')) signingConfig signingConfigs.stable } }; namespace 'com.caeli.gps'; compileSdk 35
- defaultConfig { applicationId 'com.caeli.gps'; minSdk 26; targetSdk 34; versionCode (System.getenv('APP_BUILD_NUMBER') ?: '3').toInteger(); versionName '2.1' } }
-
+def buildNumber = Integer.parseInt(System.getenv('APP_BUILD_NUMBER') ?: '3')
+def signingPath = System.getenv('SIGNING_STORE')
+android {
+ namespace 'com.caeli.gps'
+ compileSdk 35
+ defaultConfig {
+  applicationId 'com.caeli.gps'
+  minSdk 26
+  targetSdk 34
+  versionCode = buildNumber
+  versionName = '2.1'
+ }
+ if (signingPath) {
+  signingConfigs {
+   stable {
+    storeFile file(signingPath)
+    storePassword System.getenv('SIGNING_PASSWORD')
+    keyAlias 'caeli'
+    keyPassword System.getenv('SIGNING_PASSWORD')
+   }
+  }
+  buildTypes { debug { signingConfig signingConfigs.stable } }
+ }
+}
 dependencies { implementation 'org.osmdroid:osmdroid-android:6.1.20' }
