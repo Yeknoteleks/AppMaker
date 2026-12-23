@@ -2,6 +2,9 @@ name: Build Android APK
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'connect/**'
+      - '.github/workflows/connect.yml'
   workflow_dispatch:
 concurrency:
   group: caeli-android-main
