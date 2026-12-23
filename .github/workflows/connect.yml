@@ -1,0 +1,44 @@
+name: Caeli Connect
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'connect/**'
+      - '.github/workflows/connect.yml'
+  workflow_dispatch:
+concurrency:
+  group: caeli-connect
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: gradle -p connect assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Caeli-Connect-Android
+          path: connect/app/build/outputs/apk/debug/app-debug.apk
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed --name CaeliConnect connect/windows/connect.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Caeli-Connect-Windows
+          path: dist/CaeliConnect.exe
