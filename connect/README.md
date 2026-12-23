@@ -1,0 +1,2 @@
+# Caeli Connect 0.1
+Enable OSC in VRChat. Windows defaults to localhost. Android requires the VRChat device LAN IP and a network allowing UDP 9000. No delivery acknowledgement. Account button opens official website only; no account session integration yet. Rotation works while app is running. Windows build uses PyInstaller; Android uses Gradle.
