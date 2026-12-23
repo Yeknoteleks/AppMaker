@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths-ignore:
+      - 'creations/**'
+      - '.github/workflows/creations.yml'
       - 'connect/**'
       - '.github/workflows/connect.yml'
   workflow_dispatch:
