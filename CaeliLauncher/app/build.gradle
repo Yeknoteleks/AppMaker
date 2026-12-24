@@ -1,0 +1,2 @@
+plugins { id 'com.android.application' }
+android { namespace 'com.caeli.launcher'; compileSdk 35; defaultConfig { applicationId 'com.caeli.launcher'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' } }
